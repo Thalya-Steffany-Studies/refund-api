@@ -45,3 +45,10 @@ export const calculateRefundMetrics = async () => {
 
 export const removeRefundRequest = (refundId) =>
   Refund.findOneAndDelete({ _id: refundId, user_id: getDefaultUserId() });
+
+export const updateRefundRequest = (refundId, updates) =>
+  Refund.findOneAndUpdate(
+    { _id: refundId, user_id: getDefaultUserId() },
+    { $set: updates },
+    { new: true, runValidators: true }
+  );
